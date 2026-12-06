@@ -1,11 +1,5 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
-
+<x-layouts.app title="Course Details">
     <h1>Course Details</h1>
 
     <p><strong>ID:</strong> {{ $course->id }}</p>
@@ -16,13 +10,6 @@
     <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
     <p><strong>Status:</strong> {{ $course->is_active ? 'Active' : 'Inactive' }}</p>
 
-    <br>
-
-    <a href="{{ url('/courses/'.$course->id.'/edit') }}">Edit Course</a>
-
-    <br><br>
-
-    <a href="{{ url('/courses') }}">Back to Courses</a>
-
-</body>
-</html>
+    <a href="{{ route('courses.edit', $course) }}" class="btn">Edit Course</a>
+    <a href="{{ route('courses.index') }}">Back to Courses</a>
+</x-layouts.app>

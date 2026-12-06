@@ -1,54 +1,18 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
-
+<x-layouts.app title="Edit Student">
     <h1>Edit Student</h1>
 
-    <a href="{{ url('/students') }}">Back to Student List</a>
-
-    <br><br>
-
-    @if($errors->any())
-        <div style="color: red;">
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <form action="{{ url('/students/' . $student->id) }}" method="POST">
+    <form action="{{ route('students.update', $student) }}" method="POST">
         @csrf
         @method('PUT')
 
-        <label>Name:</label><br>
-        <input type="text" name="name" value="{{ old('name', $student->name) }}">
-        <br><br>
+        <x-form-input name="name" label="Name" :value="$student->name" />
+        <x-form-input name="email" label="Email" type="email" :value="$student->email" />
+        <x-form-input name="phone" label="Phone" :value="$student->phone" />
+        <x-form-textarea name="address" label="Address" :value="$student->address" />
+        <x-form-input name="date_of_birth" label="Date of Birth" type="date" :value="$student->date_of_birth?->format('Y-m-d')" />
 
-        <label>Email:</label><br>
-        <input type="email" name="email" value="{{ old('email', $student->email) }}">
-        <br><br>
-
-        <label>Phone:</label><br>
-        <input type="text" name="phone" value="{{ old('phone', $student->phone) }}">
-        <br><br>
-
-        <label>Address:</label><br>
-        <textarea name="address">{{ old('address', $student->address) }}</textarea>
-        <br><br>
-
-        <label>Date of Birth:</label><br>
-        <input type="date" name="date_of_birth"
-               value="{{ old('date_of_birth', $student->date_of_birth) }}">
-        <br><br>
-
-        <button type="submit">Update Student</button>
+        <button type="submit" class="btn">Update Student</button>
+        <a href="{{ route('students.index') }}">Cancel</a>
     </form>
-
-</body>
-</html>
+</x-layouts.app>

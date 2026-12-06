@@ -1,32 +1,16 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
-
+<x-layouts.app title="Student Details">
     <h1>Student Details</h1>
 
     <p><strong>ID:</strong> {{ $student->id }}</p>
-
     <p><strong>Name:</strong> {{ $student->name }}</p>
-
     <p><strong>Email:</strong> {{ $student->email }}</p>
-
     <p><strong>Phone:</strong> {{ $student->phone }}</p>
-
     <p><strong>Address:</strong> {{ $student->address }}</p>
+    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth?->format('Y-m-d') }}</p>
+    <p><strong>Age:</strong> {{ $student->age }}</p>
 
-    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth }}</p>
+    <a href="{{ route('students.edit', $student) }}" class="btn">Edit Student</a>
+    <a href="{{ route('students.index') }}">Back to Students</a>
+</x-layouts.app>
 
-    <br>
-
-    <a href="{{ url('/students') }}">Back to Student List</a>
-
-    <br><br>
-
-    <a href="{{ url('/students/' . $student->id . '/edit') }}">Edit Student</a>
-
-</body>
-</html>
